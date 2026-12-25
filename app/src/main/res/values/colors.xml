@@ -1,0 +1,7 @@
+<resources>
+    <color name="bg">#0B0B14</color>
+    <color name="purple">#7C4DFF</color>
+    <color name="blue">#40C4FF</color>
+    <color name="text">#F4F3FF</color>
+    <color name="muted">#A3A1BC</color>
+</resources>

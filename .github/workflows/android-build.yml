@@ -1,0 +1,41 @@
+name: Android Build
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack uploaded ZIP
+        run: |
+          if [ -f VISION-EDIT-PRO.zip ]; then
+            unzip -o VISION-EDIT-PRO.zip -x '.github/*'
+            rm VISION-EDIT-PRO.zip
+          fi
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Create Gradle Wrapper if missing
+        run: test -f gradle/wrapper/gradle-wrapper.jar || gradle wrapper --gradle-version 8.9
+      - run: chmod +x gradlew
+      - run: ./gradlew testDebugUnitTest assembleDebug --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VISION-EDIT-PRO-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+      - name: Commit unpacked project and wrapper
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add -A
+          git diff --cached --quiet || (git commit -m "Add project files and Gradle Wrapper" && git push)
