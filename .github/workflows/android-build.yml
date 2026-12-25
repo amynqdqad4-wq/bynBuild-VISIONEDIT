@@ -12,15 +12,23 @@ jobs:
       - uses: actions/checkout@v4
       - name: Unpack uploaded ZIP
         run: |
-          if [ -f VISION-EDIT-PRO.zip ]; then
-            unzip -o VISION-EDIT-PRO.zip -x '.github/*'
-            rm VISION-EDIT-PRO.zip
+          for z in VISION-EDIT-PRO*.zip; do
+            [ -f "$z" ] || continue
+            unzip -o "$z" -x '.github/*'
+            rm "$z"
+          done
+          if [ ! -f settings.gradle.kts ]; then
+            echo "::error::Project files not found. Upload VISION-EDIT-PRO.zip to the repository root."
+            ls -laR . -I .git
+            exit 1
           fi
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
       - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
