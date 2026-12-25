@@ -1,5 +1,6 @@
 package com.visionedit.pro
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
@@ -11,6 +12,9 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         val ui = ActivityMainBinding.inflate(layoutInflater)
         setContentView(ui.root)
+        ui.newProject.setOnClickListener {
+            startActivity(Intent(this, EditorActivity::class.java))
+        }
         ui.language.setOnClickListener {
             val current = resources.configuration.locales[0].language
             AppCompatDelegate.setApplicationLocales(

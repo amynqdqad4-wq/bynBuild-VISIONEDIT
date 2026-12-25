@@ -1,5 +1,10 @@
 <resources>
     <string name="app_name">Vision Edit Pro</string>
-    <string name="subtitle">نسخة أولية: أدوات التعديل غير متوفرة بعد</string>
+    <string name="subtitle">المرحلة 2: الاستيراد والمعاينة. أدوات التعديل غير متوفرة بعد</string>
     <string name="language">English</string>
+    <string name="open_editor">فتح المحرر</string>
+    <string name="add_media">إضافة فيديو أو صور</string>
+    <string name="video">فيديو</string>
+    <string name="image">صورة</string>
+    <string name="play_error">تعذر تشغيل هذا الملف</string>
 </resources>
