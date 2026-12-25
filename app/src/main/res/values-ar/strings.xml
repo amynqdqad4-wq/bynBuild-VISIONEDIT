@@ -1,10 +1,19 @@
 <resources>
     <string name="app_name">Vision Edit Pro</string>
-    <string name="subtitle">المرحلة 2: الاستيراد والمعاينة. أدوات التعديل غير متوفرة بعد</string>
+    <string name="subtitle">المرحلة 3: التعديل على الخط الزمني. الصوت والمؤثرات والتصدير غير متوفرة بعد</string>
     <string name="language">English</string>
     <string name="open_editor">فتح المحرر</string>
     <string name="add_media">إضافة فيديو أو صور</string>
     <string name="video">فيديو</string>
     <string name="image">صورة</string>
     <string name="play_error">تعذر تشغيل هذا الملف</string>
+    <string name="split">تقسيم</string>
+    <string name="trim_start">البداية هنا</string>
+    <string name="trim_end">النهاية هنا</string>
+    <string name="delete">حذف</string>
+    <string name="duplicate">تكرار</string>
+    <string name="move_left">← نقل</string>
+    <string name="move_right">نقل →</string>
+    <string name="undo">تراجع</string>
+    <string name="redo">إعادة</string>
 </resources>

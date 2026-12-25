@@ -1,10 +1,19 @@
 <resources>
     <string name="app_name">Vision Edit Pro</string>
-    <string name="subtitle">Stage 2: import and preview. Editing tools are not included yet</string>
+    <string name="subtitle">Stage 3: timeline editing. Audio, effects and export are not included yet</string>
     <string name="language">العربية</string>
     <string name="open_editor">Open editor</string>
     <string name="add_media">Add videos or images</string>
     <string name="video">Video</string>
     <string name="image">Image</string>
     <string name="play_error">Cannot play this file</string>
+    <string name="split">Split</string>
+    <string name="trim_start">Start here</string>
+    <string name="trim_end">End here</string>
+    <string name="delete">Delete</string>
+    <string name="duplicate">Duplicate</string>
+    <string name="move_left">← Move</string>
+    <string name="move_right">Move →</string>
+    <string name="undo">Undo</string>
+    <string name="redo">Redo</string>
 </resources>
